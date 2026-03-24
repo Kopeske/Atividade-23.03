@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard de Enchente</title>
+</head>
+<body>
+  <h1>Dashboard de Enchente</h1>
+  <div>
+    <h1>Tempo Real (Websocket): <spam id = 'ws-data' aguardando...></spam></h1>
+  </div>
+
+  <hr>
+
+  <div>
+    <h3> Histórico (HTTP):</h3>
+    <button onclick="buscarHistorico()" >Consultar log via HTTP</button>
+    <pre id="http-data">aguardando...</pre>
+  </div>
+
+  <script>
+    //1.CONEXÃO WEBSOCKET
+    const socket = new WebSocket('ws://localhost:3000');
+    socket.onmessage = (event) => {
+      const data = JSON.parse(event.data);
+      document.getElementById('ws-data').innerText = data.valor + 'metros (Atualizado as:'+ data.timestamp +')';
+
+    }
+    //LOGICA HTTP
+    async function buscarHistorico(){
+      const response = await fetch('https://localhost: 3000/historico');
+      const data = await response.json();
+      document.getElementById('http-data').innerText = JSON.stringify(data, null, 2);
+    }
+  </script>
+
+</body>
+</html>
